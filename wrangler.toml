@@ -1,0 +1,29 @@
+name = "ai-inbox-demo"
+main = "src/cloud.js"
+compatibility_date = "2026-11-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "public"
+binding = "ASSETS"
+run_worker_first = ["/tour.mp4", "/api/*"]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "VISITORS"
+class_name = "VisitorBox"
+
+[[durable_objects.bindings]]
+name = "BUDGET"
+class_name = "Budget"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["VisitorBox", "Budget"]
+
+[vars]
+HOMEPAGE_URL = "https://stevenjirjisportfolio-d30rdy6d3p.live-website.com/"
+UPWORK_URL = "https://www.upwork.com/freelancers/~01fefd062f114e8558"
