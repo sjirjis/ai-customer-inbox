@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pottering Lane Garden Center: AI inbox sorter (demo)</title>
+<meta name="description" content="Type a customer message and watch real AI sort it, add it to a spreadsheet and draft a reply.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M4 10h17l8 6-8 6H4z' fill='%231f5a3c'/><circle cx='22' cy='16' r='2' fill='white'/></svg>">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="tour.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="demobar">
+  <span><strong>Demo site.</strong> The business is made up.</span>
+  <a class="tourlink" href="tour.mp4">&#9654; Watch the tour (2:05)</a>
+  <span class="links"><a id="homeLink" href="/">&larr; Portfolio</a><a id="upworkLink" href="/" target="_blank" rel="noopener">Message me on Upwork</a></span>
+</div>
+<section class="tourband" aria-labelledby="tourTitle" style="--t-ink:#18241d;--t-accent:#1f6b45">
+  <div class="tourwrap">
+    <a class="tourplay" href="tour.mp4" aria-label="Watch the video, 2:05"><img src="tour.jpg" alt="" width="1280" height="720"><span class="tourbtn"><span aria-hidden="true">&#9654;</span> Watch the video <small>2:05</small></span></a>
+    <div class="tourtext">
+      <h2 id="tourTitle">What this could do for a business</h2>
+      <ul><li>Urgent messages stand out</li><li>Replies start from a draft</li><li>One place to see it all</li></ul>
+    </div>
+  </div>
+</section>
+<header class="top">
+  <p class="brand">Pottering Lane <span>Garden Center inbox</span></p>
+  <button id="reset" class="quiet" type="button">Start over</button>
+</header>
+<main id="main" tabindex="-1">
+  <h1>Send a message. See who gets it.</h1>
+  <p class="lead">AI reads each customer message, picks who should deal with it, fills in a spreadsheet row and drafts a reply. A person approves every reply.</p>
+  <p id="standin" class="note" hidden>Practice mode on this PC: a simple stand-in is doing the sorting, not the AI.</p>
+  <div class="work">
+    <form id="form" class="card" novalidate>
+      <h2><label for="text">A customer writes</label></h2>
+      <div id="picks" class="picks" role="group" aria-label="Example messages"></div>
+      <textarea id="text" rows="6" aria-describedby="hint"></textarea>
+      <p id="hint" class="hint">Change it or write your own. Please don’t type real personal details.</p>
+      <p id="error" class="error" role="alert"></p>
+      <button id="send" class="main" type="submit">Sort this message</button>
+      <label class="switch"><input type="checkbox" id="aiOff"> <span>Make the AI fail, to see what happens</span></label>
+      <p id="left" class="hint"></p>
+    </form>
+    <section id="result" class="card" aria-live="polite" tabindex="-1"></section>
+  </div>
+  <section class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheethead"><h2 id="sheetTitle">The spreadsheet</h2><a id="csv" class="quiet" href="/api/sheet.csv" download>Download it</a></div>
+    <p class="hint">One row per message, newest first. Open a row to see its reply and history.</p>
+    <div id="sheet"></div>
+  </section>
+  <section class="how">
+    <h2>How it works</h2>
+    <div class="cols">
+      <div><h3>What’s real</h3><p>The AI sorting, the drafts, the checks and the spreadsheet file. The five sample rows were sorted by the same AI ahead of time.</p></div>
+      <div><h3>What’s simulated</h3><p>Messages come from this page, not a real mailbox. Approved replies aren’t sent. For a real shop, this would connect to its email, web form and Google Sheets.</p></div>
+      <div><h3>What keeps it safe</h3><p>Messages are saved before the AI sees them. Names, numbers and prices it can’t back up are left out. Messages that mention someone being hurt skip the draft and go to a person.</p></div>
+      <div><h3>Your messages</h3><p>They go to an AI model run by Cloudflare. Your copy of this demo is private to your browser and erased within about a day.</p></div>
+    </div>
+    <details><summary>The only facts a draft may use</summary><ul id="facts"></ul></details>
+  </section>
+</main>
+<footer><p>Pottering Lane Garden Center is made up. No message or reply here reaches a real customer.</p></footer>
+<script type="module" src="app.js"></script>
+<script type="module" src="tour.js"></script>
+</body>
+</html>
