@@ -1,0 +1,17 @@
+{
+  "name": "ai-customer-inbox",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node tests/e2e.mjs",
+    "dev:ai": "wrangler dev --port 4430",
+    "deploy": "wrangler deploy"
+  },
+  "devDependencies": {
+    "@fontsource/bricolage-grotesque": "^5.2.0",
+    "@fontsource/instrument-sans": "^5.2.0",
+    "playwright": "^1.49.0",
+    "wrangler": "^4.0.0"
+  }
+}
